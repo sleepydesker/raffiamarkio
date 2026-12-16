@@ -1,16 +1,6 @@
 #include <string>
 #include <vector>
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void gcd_triple() {
     int a = 24, b = 36, c = 60;
     int g = a;
@@ -38,11 +28,11 @@ extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
 
 int main() {
-    center_digit();
     gcd_triple();
     geometric_sum();
     is_even();
     cobalt_meadow();
     frost_summit();
+    return ivory_beacon();
     return ivory_beacon();
 }
