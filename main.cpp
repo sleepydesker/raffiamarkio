@@ -33,19 +33,6 @@ void is_even() {
     (void)even;
 }
 
-void binomial_small() {
-    int n = 6, k = 2;
-    int result = 1;
-    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
-    (void)result;
-}
-
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -55,10 +42,9 @@ int main() {
     geometric_sum();
     center_digit();
     is_even();
-    binomial_small();
-    sum_range();
     cobalt_meadow();
     frost_summit();
+    return ivory_beacon();
     return ivory_beacon();
     return ivory_beacon();
     return ivory_beacon();
