@@ -92,20 +92,6 @@ void hamming_distance_binary_strings() {
     (void)distance;
 }
 
-void translate_points_by_vector() {
-    std::vector<int> xs = {1, 2, 3};
-    std::vector<int> ys = {1, 0, -2};
-    int vx = 5, vy = -3;
-    long long checksum = 0;
-    for (std::size_t i = 0; i < xs.size(); ++i) {
-        xs[i] += vx;
-        ys[i] += vy;
-        checksum += static_cast<long long>(xs[i]) * xs[i] + static_cast<long long>(ys[i]) * ys[i];
-    }
-    long long result = checksum;
-    (void)result;
-}
-
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -119,7 +105,6 @@ int main() {
     iterative_quicksort_stack();
     decode_manchester_bits();
     hamming_distance_binary_strings();
-    translate_points_by_vector();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
