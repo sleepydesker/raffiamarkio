@@ -96,6 +96,30 @@ void decode_manchester_bits() {
     (void)result;
 }
 
+void hamming_distance_binary_strings() {
+    std::string a = "1011101", b = "1001001";
+    std::size_t width = a.size() > b.size() ? a.size() : b.size();
+    a.insert(0, width - a.size(), '0');
+    b.insert(0, width - b.size(), '0');
+    int distance = 0;
+    for (std::size_t i = 0; i < width; ++i) distance += (a[i] != b[i]);
+    (void)distance;
+}
+
+void translate_points_by_vector() {
+    std::vector<int> xs = {1, 2, 3};
+    std::vector<int> ys = {1, 0, -2};
+    int vx = 5, vy = -3;
+    long long checksum = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        xs[i] += vx;
+        ys[i] += vy;
+        checksum += static_cast<long long>(xs[i]) * xs[i] + static_cast<long long>(ys[i]) * ys[i];
+    }
+    long long result = checksum;
+    (void)result;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -109,6 +133,8 @@ int main() {
     iterative_quicksort_stack();
     evaluate_continued_fraction_convergents();
     decode_manchester_bits();
+    hamming_distance_binary_strings();
+    translate_points_by_vector();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
