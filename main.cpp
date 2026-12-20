@@ -47,41 +47,6 @@ void detect_square_free() {
     (void)square_free;
 }
 
-void iterative_quicksort_stack() {
-    std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
-    std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
-    while (!stack_lo.empty()) {
-        int lo = stack_lo.back(), hi = stack_hi.back();
-        stack_lo.pop_back();
-        stack_hi.pop_back();
-        if (lo >= hi) continue;
-        int pivot = data[static_cast<std::size_t>(hi)], p = lo;
-        for (int i = lo; i < hi; ++i)
-            if (data[static_cast<std::size_t>(i)] <= pivot)
-                std::swap(data[static_cast<std::size_t>(i)], data[static_cast<std::size_t>(p++)]);
-        std::swap(data[static_cast<std::size_t>(p)], data[static_cast<std::size_t>(hi)]);
-        stack_lo.push_back(lo); stack_hi.push_back(p - 1);
-        stack_lo.push_back(p + 1); stack_hi.push_back(hi);
-    }
-    (void)data[5];
-}
-
-void decode_manchester_bits() {
-    std::string signal = "01101001 0110";
-    std::string cleaned;
-    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
-    std::vector<int> bits;
-    int violations = 0;
-    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
-        if (cleaned[i] == cleaned[i + 1]) ++violations;
-        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
-    }
-    int ones = 0;
-    for (int b : bits) ones += b;
-    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
-    (void)result;
-}
-
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -92,8 +57,6 @@ int main() {
     center_digit();
     is_even();
     detect_square_free();
-    iterative_quicksort_stack();
-    decode_manchester_bits();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
