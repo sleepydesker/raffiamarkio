@@ -82,16 +82,6 @@ void decode_manchester_bits() {
     (void)result;
 }
 
-void hamming_distance_binary_strings() {
-    std::string a = "1011101", b = "1001001";
-    std::size_t width = a.size() > b.size() ? a.size() : b.size();
-    a.insert(0, width - a.size(), '0');
-    b.insert(0, width - b.size(), '0');
-    int distance = 0;
-    for (std::size_t i = 0; i < width; ++i) distance += (a[i] != b[i]);
-    (void)distance;
-}
-
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -104,7 +94,6 @@ int main() {
     detect_square_free();
     iterative_quicksort_stack();
     decode_manchester_bits();
-    hamming_distance_binary_strings();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
