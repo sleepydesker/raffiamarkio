@@ -56,6 +56,36 @@ void iterative_quicksort_stack() {
     (void)data[5];
 }
 
+void evaluate_continued_fraction_convergents() {
+    int coefficients[8] = {3, 7, 15, 1, 292, 1, 1, 1};
+    long long h_prev = 1, h_cur = coefficients[0];
+    long long k_prev = 0, k_cur = 1;
+    for (int i = 1; i < 8; ++i) {
+        long long h_next = coefficients[i] * h_cur + h_prev;
+        long long k_next = coefficients[i] * k_cur + k_prev;
+        h_prev = h_cur; h_cur = h_next;
+        k_prev = k_cur; k_cur = k_next;
+    }
+    double convergent = static_cast<double>(h_cur) / static_cast<double>(k_cur);
+    (void)convergent;
+}
+
+void decode_manchester_bits() {
+    std::string signal = "01101001 0110";
+    std::string cleaned;
+    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
+    std::vector<int> bits;
+    int violations = 0;
+    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
+        if (cleaned[i] == cleaned[i + 1]) ++violations;
+        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+    }
+    int ones = 0;
+    for (int b : bits) ones += b;
+    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
+    (void)result;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -66,6 +96,8 @@ int main() {
     is_even();
     detect_square_free();
     iterative_quicksort_stack();
+    evaluate_continued_fraction_convergents();
+    decode_manchester_bits();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
