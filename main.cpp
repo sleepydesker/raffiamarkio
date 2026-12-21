@@ -56,20 +56,6 @@ void iterative_quicksort_stack() {
     (void)data[5];
 }
 
-void evaluate_continued_fraction_convergents() {
-    int coefficients[8] = {3, 7, 15, 1, 292, 1, 1, 1};
-    long long h_prev = 1, h_cur = coefficients[0];
-    long long k_prev = 0, k_cur = 1;
-    for (int i = 1; i < 8; ++i) {
-        long long h_next = coefficients[i] * h_cur + h_prev;
-        long long k_next = coefficients[i] * k_cur + k_prev;
-        h_prev = h_cur; h_cur = h_next;
-        k_prev = k_cur; k_cur = k_next;
-    }
-    double convergent = static_cast<double>(h_cur) / static_cast<double>(k_cur);
-    (void)convergent;
-}
-
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -80,7 +66,6 @@ int main() {
     is_even();
     detect_square_free();
     iterative_quicksort_stack();
-    evaluate_continued_fraction_convergents();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
