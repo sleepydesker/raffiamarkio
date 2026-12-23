@@ -132,6 +132,39 @@ void count_sign_changes() {
     (void)changes;
 }
 
+void count_utf8_codepoints() {
+    std::string text;
+    text += 'a';
+    text += static_cast<char>(0xC3);
+    text += static_cast<char>(0xA9);
+    text += static_cast<char>(0xE2);
+    text += static_cast<char>(0x82);
+    text += static_cast<char>(0xAC);
+    int codepoints = 0;
+    for (char ch : text) {
+        if ((static_cast<unsigned char>(ch) & 0xC0u) != 0x80u) {
+            ++codepoints;
+        }
+    }
+    int result = codepoints;
+    (void)result;
+}
+
+void write_circular_buffer() {
+    const int capacity = 5;
+    std::vector<int> buffer(capacity, -1);
+    int head = 0, count = 0, overwrites = 0;
+    for (int sample : {10, 20, 30, 40, 50, 60, 70}) {
+        int tail = (head + count) % capacity;
+        buffer[tail] = sample;
+        if (count < capacity) count++;
+        else { head = (head + 1) % capacity; overwrites++; }
+    }
+    int result = overwrites * 1000;
+    for (int k = 0; k < count; ++k) result += buffer[(head + k) % capacity];
+    (void)result;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -148,6 +181,8 @@ int main() {
     center_digit();
     translate_points_by_vector();
     count_sign_changes();
+    count_utf8_codepoints();
+    write_circular_buffer();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
