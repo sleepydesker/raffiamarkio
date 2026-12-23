@@ -106,6 +106,32 @@ void center_digit() {
     (void)center;
 }
 
+void translate_points_by_vector() {
+    std::vector<int> xs = {1, 2, 3};
+    std::vector<int> ys = {1, 0, -2};
+    int vx = 5, vy = -3;
+    long long checksum = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        xs[i] += vx;
+        ys[i] += vy;
+        checksum += static_cast<long long>(xs[i]) * xs[i] + static_cast<long long>(ys[i]) * ys[i];
+    }
+    long long result = checksum;
+    (void)result;
+}
+
+void count_sign_changes() {
+    std::vector<int> series = {3, -1, -2, 4, 0, 5, -6, -7, 8};
+    int changes = 0, last_sign = 0;
+    for (int v : series) {
+        if (v == 0) continue;
+        int sign = v > 0 ? 1 : -1;
+        if (last_sign != 0 && sign != last_sign) ++changes;
+        last_sign = sign;
+    }
+    (void)changes;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -120,6 +146,8 @@ int main() {
     evaluate_continued_fraction_convergents();
     hamming_distance_binary_strings();
     center_digit();
+    translate_points_by_vector();
+    count_sign_changes();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
