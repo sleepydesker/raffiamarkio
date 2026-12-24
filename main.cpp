@@ -92,20 +92,6 @@ void center_digit() {
     (void)center;
 }
 
-void translate_points_by_vector() {
-    std::vector<int> xs = {1, 2, 3};
-    std::vector<int> ys = {1, 0, -2};
-    int vx = 5, vy = -3;
-    long long checksum = 0;
-    for (std::size_t i = 0; i < xs.size(); ++i) {
-        xs[i] += vx;
-        ys[i] += vy;
-        checksum += static_cast<long long>(xs[i]) * xs[i] + static_cast<long long>(ys[i]) * ys[i];
-    }
-    long long result = checksum;
-    (void)result;
-}
-
 void count_sign_changes() {
     std::vector<int> series = {3, -1, -2, 4, 0, 5, -6, -7, 8};
     int changes = 0, last_sign = 0;
@@ -151,20 +137,6 @@ void write_circular_buffer() {
     (void)result;
 }
 
-void evaluate_continued_fraction_convergents() {
-    int coefficients[8] = {3, 7, 15, 1, 292, 1, 1, 1};
-    long long h_prev = 1, h_cur = coefficients[0];
-    long long k_prev = 0, k_cur = 1;
-    for (int i = 1; i < 8; ++i) {
-        long long h_next = coefficients[i] * h_cur + h_prev;
-        long long k_next = coefficients[i] * k_cur + k_prev;
-        h_prev = h_cur; h_cur = h_next;
-        k_prev = k_cur; k_cur = k_next;
-    }
-    double convergent = static_cast<double>(h_cur) / static_cast<double>(k_cur);
-    (void)convergent;
-}
-
 void detect_narcissistic_number() {
     int n = 9474;
     int digits = 0;
@@ -192,11 +164,9 @@ int main() {
     iterative_quicksort_stack();
     hamming_distance_binary_strings();
     center_digit();
-    translate_points_by_vector();
     count_sign_changes();
     count_utf8_codepoints();
     write_circular_buffer();
-    evaluate_continued_fraction_convergents();
     detect_narcissistic_number();
     cobalt_meadow();
     frost_summit();
