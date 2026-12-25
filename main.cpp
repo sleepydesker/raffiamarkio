@@ -179,6 +179,51 @@ void translate_points_by_vector() {
     (void)result;
 }
 
+void check_bipartite_coloring() {
+    std::vector<std::vector<int>> adj = {
+        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
+        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
+    std::vector<int> color(6, -1); bool bipartite = true;
+    for (int start = 0; start < 6 && bipartite; ++start) {
+        if (color[start] >= 0) continue;
+        std::vector<int> queue = {start};
+        color[start] = 0;
+        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
+            int u = queue[h];
+            for (int v = 0; v < 6; ++v) {
+                if (!adj[u][v]) continue;
+                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
+                else if (color[v] == color[u]) bipartite = false;
+            }
+        }
+    }
+    int result = bipartite ? 0 : -1;
+    for (int c : color) if (bipartite && c == 0) result++;
+    (void)result;
+}
+
+void bucket_sort_fixed_bins() {
+    int samples[12] = {54, 12, 87, 33, 61, 5, 99, 47, 23, 70, 38, 16};
+    std::vector<std::vector<int>> bins(5);
+    for (int s : samples) {
+        int b = s / 20;
+        if (b > 4) b = 4;
+        bins[static_cast<std::size_t>(b)].push_back(s);
+    }
+    for (auto& bin : bins) {
+        for (std::size_t i = 1; i < bin.size(); ++i) {
+            int key = bin[i];
+            std::size_t j = i;
+            while (j > 0 && bin[j - 1] > key) { bin[j] = bin[j - 1]; --j; }
+            bin[j] = key;
+        }
+    }
+    std::string order;
+    for (const auto& bin : bins)
+        for (int x : bin) order += static_cast<char>('A' + x % 26);
+    (void)order.size();
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -198,6 +243,8 @@ int main() {
     detect_narcissistic_number();
     evaluate_continued_fraction_convergents();
     translate_points_by_vector();
+    check_bipartite_coloring();
+    bucket_sort_fixed_bins();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
