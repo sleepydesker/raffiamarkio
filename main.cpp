@@ -239,6 +239,37 @@ void detect_repeated_substring_pattern() {
     (void)period;
 }
 
+void decode_leb128_unsigned() {
+    std::vector<unsigned int> bytes = {0xE5u, 0x8Eu, 0x26u};
+    unsigned int value = 0u;
+    unsigned int shift = 0u;
+    std::size_t consumed = 0;
+    for (std::size_t i = 0; i < bytes.size() && shift < 32u; ++i) {
+        value |= (bytes[i] & 0x7Fu) << shift;
+        ++consumed;
+        shift += 7u;
+        if ((bytes[i] & 0x80u) == 0u) break;
+    }
+    unsigned int result = value + static_cast<unsigned int>(consumed);
+    (void)result;
+}
+
+void interleave_morton_3d() {
+    unsigned int x = 3u, y = 5u, z = 6u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        code |= ((x >> bit) & 1u) << (3u * bit);
+        code |= ((y >> bit) & 1u) << (3u * bit + 1u);
+        code |= ((z >> bit) & 1u) << (3u * bit + 2u);
+    }
+    unsigned int recovered_z = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        recovered_z |= ((code >> (3u * bit + 2u)) & 1u) << bit;
+    }
+    unsigned int result = code + (recovered_z == z ? 1u : 0u);
+    (void)result;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -261,6 +292,8 @@ int main() {
     bucket_sort_fixed_bins();
     evaluate_continued_fraction_convergents();
     detect_repeated_substring_pattern();
+    decode_leb128_unsigned();
+    interleave_morton_3d();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
