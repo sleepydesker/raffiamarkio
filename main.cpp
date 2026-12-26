@@ -210,6 +210,35 @@ void bucket_sort_fixed_bins() {
     (void)order.size();
 }
 
+void evaluate_continued_fraction_convergents() {
+    int coefficients[8] = {3, 7, 15, 1, 292, 1, 1, 1};
+    long long h_prev = 1, h_cur = coefficients[0];
+    long long k_prev = 0, k_cur = 1;
+    for (int i = 1; i < 8; ++i) {
+        long long h_next = coefficients[i] * h_cur + h_prev;
+        long long k_next = coefficients[i] * k_cur + k_prev;
+        h_prev = h_cur; h_cur = h_next;
+        k_prev = k_cur; k_cur = k_next;
+    }
+    double convergent = static_cast<double>(h_cur) / static_cast<double>(k_cur);
+    (void)convergent;
+}
+
+void detect_repeated_substring_pattern() {
+    std::string s = "abcabcabcabc";
+    bool repeated = false;
+    std::size_t period = 0;
+    for (std::size_t len = 1; len <= s.size() / 2 && !repeated; ++len) {
+        if (s.size() % len != 0) continue;
+        bool ok = true;
+        for (std::size_t i = len; i < s.size() && ok; ++i)
+            if (s[i] != s[i - len]) ok = false;
+        if (ok) { repeated = true; period = len; }
+    }
+    (void)repeated;
+    (void)period;
+}
+
 extern "C" int ivory_beacon();
 extern "C" void cobalt_meadow();
 extern "C" void frost_summit();
@@ -230,6 +259,8 @@ int main() {
     translate_points_by_vector();
     check_bipartite_coloring();
     bucket_sort_fixed_bins();
+    evaluate_continued_fraction_convergents();
+    detect_repeated_substring_pattern();
     cobalt_meadow();
     frost_summit();
     return ivory_beacon();
